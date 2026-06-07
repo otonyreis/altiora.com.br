@@ -1,0 +1,1106 @@
+============================<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Altiora Educacional — Plataforma com IA para ENEM, Vestibular e Concursos Públicos. Estude com inteligência e passe na primeira tentativa." />
+  <link rel="canonical" href="https://altiora.com.br/" />
+  <meta property="og:url" content="https://altiora.com.br/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Altiora Educacional — ENEM, Vestibular e Concursos" />
+  <meta property="og:description" content="Altiora Educacional — Plataforma com IA para ENEM, Vestibular e Concursos Públicos. Estude com inteligência e passe na primeira tentativa." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <title>Altiora Educacional — ENEM, Vestibular e Concursos</title>
+
+  <style>
+    :root{
+      --black:#0a0a0a;
+      --blue-1:#1A56DB;
+      --blue-2:#2563EB;
+      --white:#FFFFFF;
+      --bg-2:#1E1E2E;
+      --muted: rgba(255,255,255,.72);
+      --card: rgba(255,255,255,.06);
+      --border: rgba(255,255,255,.12);
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+
+      --success:#22C55E;
+      --easy:#60A5FA;
+      --med:#FBBF24;
+      --hard:#FB923C;
+      --super:#EF4444;
+
+      --radius: 18px;
+      --radius-sm: 12px;
+
+      --container: 1120px;
+
+      --focus: 0 0 0 3px rgba(37,99,235,.35);
+    }
+
+    /* Font-display swap fallback: Google Fonts already handles display; we also keep it safe */
+    body{ font-family: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    h1,h2,h3{ font-family: "DM Serif Display", ui-serif, Georgia, serif; }
+
+    *{ box-sizing: border-box; }
+    html{ scroll-behavior: smooth; }
+
+    body{
+      margin:0;
+      background: radial-gradient(1200px 700px at 20% 0%, rgba(37,99,235,.22), transparent 55%),
+                  radial-gradient(900px 500px at 90% 20%, rgba(26,86,219,.18), transparent 60%),
+                  var(--black);
+      color: var(--white);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    img{ max-width: 100%; height: auto; }
+
+    .container{ width: min(var(--container), calc(100% - 2rem)); margin: 0 auto; }
+
+    /* Accessibility */
+    :focus-visible{ outline: none; box-shadow: var(--focus); border-radius: 10px; }
+    .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+    /* Header */
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(10px);
+      background: rgba(10,10,10,.55);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      padding: .9rem 0;
+      gap: 1rem;
+    }
+    .brand{ display:flex; align-items:center; gap:.7rem; min-width: 160px; }
+    .logo{
+      width: 38px; height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(37,99,235,.95), rgba(26,86,219,.55));
+      box-shadow: 0 12px 30px rgba(37,99,235,.25);
+      display:grid; place-items:center;
+      border: 1px solid rgba(255,255,255,.18);
+      position: relative;
+    }
+    .logo:before{
+      content:"";
+      width: 14px; height: 14px;
+      border-radius: 5px;
+      background: rgba(255,255,255,.9);
+      transform: rotate(10deg);
+      box-shadow: 0 0 0 6px rgba(255,255,255,.12);
+    }
+
+    /* Logo (opcional): se houver imagem, ela substitui o placeholder */
+    .logo img{
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 12px;
+    }
+
+    .logo.is-image:before{ display:none; }
+
+    .brand b{ font-size: .98rem; letter-spacing:.2px; }
+
+    .brand span{ display:block; font-size:.78rem; color: var(--muted); margin-top:-2px; }
+
+    nav ul{ list-style:none; padding:0; margin:0; display:flex; gap: 1.1rem; align-items:center; }
+    nav a{ color: rgba(255,255,255,.78); font-weight: 600; font-size: .95rem; }
+    nav a:hover{ color: rgba(255,255,255,.96); }
+
+    .nav-cta{ display:flex; gap:.75rem; align-items:center; }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:.6rem;
+      padding: .95rem 1.15rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.06);
+      color: var(--white);
+      font-weight: 700;
+      letter-spacing: .2px;
+      cursor:pointer;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      user-select: none;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.085); border-color: rgba(255,255,255,.28); }
+    .btn:active{ transform: translateY(0); }
+
+    .btn-primary{
+      background: linear-gradient(135deg, rgba(37,99,235,.98), rgba(26,86,219,.72));
+      border-color: rgba(37,99,235,.55);
+      box-shadow: 0 14px 38px rgba(37,99,235,.22);
+    }
+    .btn-primary:hover{ background: linear-gradient(135deg, rgba(37,99,235,1), rgba(26,86,219,.82)); }
+
+    .btn-ghost{ background: rgba(255,255,255,.04); }
+
+    /* Mobile nav */
+    .menu-btn{ display:none; }
+    @media (max-width: 860px){
+      nav ul{ display:none; }
+      .menu-btn{ display:inline-flex; }
+    }
+
+    /* Sections */
+    section{ padding: 4.6rem 0; }
+    .section-title{
+      font-size: 2rem;
+      margin: 0 0 1.1rem;
+      text-align:center;
+    }
+    .section-sub{
+      margin: 0 auto 2rem;
+      color: var(--muted);
+      max-width: 70ch;
+      text-align:center;
+      font-weight: 500;
+    }
+
+    /* Reveal animations */
+    .reveal{
+      opacity:0;
+      transform: translateY(16px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.in{
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero */
+    .hero{
+      padding-top: 2.3rem;
+      position: relative;
+    }
+    .hero-bg{
+      position:absolute; inset:0;
+      background:
+        linear-gradient(180deg, rgba(26,86,219,.22), rgba(10,10,10,0) 60%),
+        radial-gradient(800px 420px at 20% 10%, rgba(37,99,235,.25), transparent 60%),
+        radial-gradient(900px 460px at 80% 15%, rgba(26,86,219,.22), transparent 60%),
+        repeating-linear-gradient(45deg, rgba(37,99,235,.14) 0 2px, transparent 2px 10px);
+      mask-image: radial-gradient(900px 420px at 50% 15%, #000 52%, transparent 78%);
+      pointer-events:none;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 2.2rem;
+      align-items: center;
+    }
+    @media (max-width: 980px){
+      .hero-grid{ grid-template-columns: 1fr; }
+    }
+
+    .hero-kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:.65rem;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      padding: .45rem .7rem;
+      border-radius: 999px;
+      color: rgba(255,255,255,.86);
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+    }
+    .dot{
+      width: 10px; height: 10px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,.3) 50%, rgba(255,255,255,0) 70%),
+                  linear-gradient(135deg, rgba(37,99,235,1), rgba(26,86,219,1));
+      box-shadow: 0 0 0 6px rgba(37,99,235,.16);
+    }
+
+    .hero h1{
+      font-size: clamp(2.2rem, 4vw, 3.3rem);
+      line-height: 1.02;
+      margin: 0 0 1rem;
+      letter-spacing: .1px;
+    }
+    .hero p{
+      color: var(--muted);
+      font-size: 1.06rem;
+      font-weight: 500;
+      margin: 0 0 1.6rem;
+      max-width: 62ch;
+    }
+
+    .hero-actions{ display:flex; gap: .85rem; flex-wrap: wrap; align-items:center; }
+
+    .price-badge{
+      display:flex; align-items:center; gap:.7rem;
+      border-radius: 14px;
+      padding: .85rem 1rem;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      margin-top: 1.1rem;
+    }
+    .price-badge .big{
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: rgba(255,255,255,.98);
+    }
+    .price-badge small{ color: var(--muted); font-weight: 600; }
+
+    .counter-wrap{ display:flex; gap:1rem; flex-wrap: wrap; margin-top: 1.1rem; }
+    .stat-chip{
+      display:flex; align-items:center; gap:.7rem;
+      padding: .65rem .85rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+    }
+    .stat-chip b{
+      font-size: 1.05rem;
+      letter-spacing: .2px;
+    }
+    .stat-chip span{ color: var(--muted); font-weight: 600; font-size:.95rem; }
+
+    /* Mockup */
+    .mock{
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .mock-top{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      padding: .9rem 1rem;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      background: rgba(0,0,0,.15);
+    }
+    .traffic{ display:flex; gap:.45rem; }
+    .traffic i{ width: 10px; height: 10px; border-radius: 999px; display:inline-block; background: rgba(255,255,255,.25);} 
+    .traffic i:nth-child(1){ background: rgba(239,68,68,.8);} 
+    .traffic i:nth-child(2){ background: rgba(251,191,36,.85);} 
+    .traffic i:nth-child(3){ background: rgba(34,197,94,.8);} 
+
+    .mock-body{ padding: 1.1rem; }
+    .mock-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: .95rem; }
+    .panel{
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      padding: .9rem;
+      min-height: 90px;
+      position: relative;
+      overflow:hidden;
+    }
+    .panel:after{
+      content:"";
+      position:absolute; inset:-40px;
+      background: radial-gradient(circle at 30% 20%, rgba(37,99,235,.28), transparent 55%);
+      pointer-events:none;
+    }
+    .panel h3{ font-family: "Plus Jakarta Sans", sans-serif; margin:0 0 .4rem; font-size: .95rem; }
+    .panel p{ margin:0; color: var(--muted); font-weight: 600; font-size: .92rem; position: relative; }
+
+    .mini-chart{ margin-top:.5rem; height: 34px; position: relative; }
+    .bar{ position:absolute; bottom:0; width: 10px; background: linear-gradient(180deg, rgba(37,99,235,1), rgba(37,99,235,.35)); border-radius: 6px; }
+    .bar:nth-child(1){ left:0; height: 65%; }
+    .bar:nth-child(2){ left:18px; height: 80%; }
+    .bar:nth-child(3){ left:36px; height: 58%; }
+    .bar:nth-child(4){ left:54px; height: 92%; }
+    .bar:nth-child(5){ left:72px; height: 70%; }
+
+    .mock-wide{ margin-top: .95rem; border-radius: 14px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); padding: .9rem; }
+    .chips{ display:flex; gap:.55rem; flex-wrap: wrap; }
+    .chip{
+      border-radius: 999px;
+      padding: .45rem .65rem;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      font-weight: 800;
+      font-size: .88rem;
+      color: rgba(255,255,255,.92);
+    }
+
+    /* Cards */
+    .cards-row{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 980px){ .cards-row{ grid-template-columns: repeat(2, 1fr);} }
+    @media (max-width: 540px){ .cards-row{ grid-template-columns: 1fr;} }
+
+    .card{
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius-sm);
+      padding: 1.05rem;
+      position: relative;
+      overflow:hidden;
+    }
+    .card:before{
+      content:"";
+      position:absolute;
+      inset:-60px -60px auto -60px;
+      height: 160px;
+      background: radial-gradient(circle at 40% 30%, rgba(37,99,235,.22), transparent 60%);
+      pointer-events:none;
+      opacity: .9;
+    }
+    .card h3{ margin: 0 0 .55rem; font-size: 1.05rem; position:relative; }
+    .card p{ margin:0; color: var(--muted); font-weight: 600; position:relative; }
+
+    /* Timeline */
+    .timeline{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      position: relative;
+      padding-left: 1rem;
+    }
+    .timeline:before{
+      content:"";
+      position:absolute; left: 0;
+      top: 12px; bottom: 12px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(37,99,235,1), rgba(37,99,235,.15));
+      opacity:.8;
+    }
+    @media(min-width: 900px){
+      .timeline{
+        grid-template-columns: repeat(4, 1fr);
+        padding-left: 0;
+      }
+      .timeline:before{ display:none; }
+      .step{ padding-left:0; }
+      .step:before{ display:none; }
+    }
+
+    .step{
+      position: relative;
+      padding: 0 0 0 1.1rem;
+    }
+    .step:before{
+      content:"";
+      position:absolute;
+      left: -2px;
+      top: 10px;
+      width: 14px; height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(37,99,235,1), rgba(26,86,219,.7));
+      box-shadow: 0 0 0 6px rgba(37,99,235,.16);
+      border: 1px solid rgba(255,255,255,.18);
+    }
+    @media(min-width: 900px){
+      .step{ padding-left:0; }
+      .step:before{
+        position: static;
+        display:block;
+        margin-bottom: .7rem;
+      }
+      .step:before{ width: 12px; height: 12px; }
+    }
+
+    .step b{ font-size: .92rem; color: rgba(255,255,255,.92); }
+    .step h3{ margin: .35rem 0 .5rem; font-size: 1.12rem; }
+    .step p{ margin:0; color: var(--muted); font-weight: 600; }
+
+    /* Recursos */
+    .grid-6{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    @media (max-width: 980px){ .grid-6{ grid-template-columns: repeat(2, 1fr);} }
+    @media (max-width: 560px){ .grid-6{ grid-template-columns: 1fr;} }
+
+    /* Badges */
+    .badges{ display:flex; gap:.5rem; flex-wrap:wrap; }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:.45rem;
+      border-radius: 999px;
+      padding: .42rem .65rem;
+      font-size: .9rem;
+      font-weight: 900;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+    }
+    .badge i{ width: 10px; height: 10px; border-radius: 999px; display:inline-block; background: var(--blue-2); }
+    .badge.super-facil{ background: rgba(34,197,94,.12); border-color: rgba(34,197,94,.35); color: rgba(255,255,255,.95);} 
+    .badge.super-facil i{ background: var(--success);} 
+    .badge.facil{ background: rgba(96,165,250,.12); border-color: rgba(96,165,250,.35);} 
+    .badge.facil i{ background: var(--easy);} 
+    .badge.medio{ background: rgba(251,191,36,.12); border-color: rgba(251,191,36,.35);} 
+    .badge.medio i{ background: var(--med);} 
+    .badge.dificil{ background: rgba(251,146,60,.12); border-color: rgba(251,146,60,.35);} 
+    .badge.dificil i{ background: var(--hard);} 
+    .badge.super-dificil{ background: rgba(239,68,68,.12); border-color: rgba(239,68,68,.35);} 
+    .badge.super-dificil i{ background: var(--super);} 
+
+    /* Results + testimonials */
+    .stats{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 900px){ .stats{ grid-template-columns: 1fr; } }
+    .stat-card{
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      padding: 1.2rem 1.1rem;
+      position:relative;
+      overflow:hidden;
+    }
+    .stat-card:before{
+      content:"";
+      position:absolute; inset:-80px -80px auto -80px; height: 220px;
+      background: radial-gradient(circle at 30% 30%, rgba(37,99,235,.25), transparent 60%);
+      pointer-events:none;
+    }
+    .stat-card b{ position:relative; font-size: 2rem; letter-spacing:.3px; display:block; }
+    .stat-card span{ position:relative; color: var(--muted); font-weight: 700; }
+
+    .testimonials{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    @media(max-width: 980px){ .testimonials{ grid-template-columns: 1fr; } }
+
+    .quote{
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      padding: 1.2rem 1.1rem;
+    }
+    .quote-top{ display:flex; align-items:center; gap: .85rem; margin-bottom: .75rem; }
+    .avatar{
+      width: 44px; height: 44px;
+      border-radius: 999px;
+      display:grid; place-items:center;
+      font-weight: 900;
+      border: 1px solid rgba(255,255,255,.18);
+      background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+    }
+    .who b{ display:block; }
+    .who small{ color: var(--muted); font-weight: 700; }
+    .stars{ margin-left:auto; color: rgba(251,191,36,1); font-weight: 900; letter-spacing: 1px; }
+    .quote p{ margin: .85rem 0 0; color: var(--muted); font-weight: 600; }
+
+    /* Plans */
+    .plans-grid{ display:grid; grid-template-columns: 1fr; justify-items:center; gap: 1rem; }
+    .plan-card{
+      width: min(760px, 100%);
+      border-radius: 22px;
+      padding: 1.7rem 1.35rem;
+      border: 1px solid rgba(37,99,235,.38);
+      background:
+        radial-gradient(600px 260px at 50% 0%, rgba(37,99,235,.22), transparent 60%),
+        rgba(255,255,255,.04);
+      box-shadow: 0 28px 70px rgba(37,99,235,.18);
+      position: relative;
+      overflow:hidden;
+    }
+    .plan-card:after{
+      content:"";
+      position:absolute; inset:-120px;
+      background: radial-gradient(circle at 60% 20%, rgba(37,99,235,.22), transparent 55%);
+      pointer-events:none;
+    }
+
+    .popular{
+      position:absolute;
+      top: 18px; right: 18px;
+      padding: .5rem .7rem;
+      border-radius: 999px;
+      background: rgba(37,99,235,.18);
+      border: 1px solid rgba(37,99,235,.45);
+      color: rgba(255,255,255,.95);
+      font-weight: 900;
+      z-index: 2;
+    }
+
+    .plan-title{ margin:0; position:relative; }
+    .plan-price{ margin: .9rem 0 1rem; position:relative; }
+    .plan-price b{ font-size: 2.2rem; }
+    .plan-price span{ color: var(--muted); font-weight: 700; margin-left: .35rem; }
+
+    .plan-list{ position:relative; display:grid; grid-template-columns: 1fr; gap: .6rem; margin: 1.1rem 0 1.4rem; padding:0; list-style:none; }
+    .plan-list li{ display:flex; gap:.65rem; align-items:flex-start; color: rgba(255,255,255,.92); font-weight: 700; }
+    .check{
+      width: 20px; height: 20px;
+      border-radius: 6px;
+      background: rgba(37,99,235,.18);
+      border: 1px solid rgba(37,99,235,.45);
+      display:grid; place-items:center;
+      flex: 0 0 auto;
+      margin-top: 2px;
+    }
+    .check svg{ width: 13px; height: 13px; fill: rgba(37,99,235,1); }
+
+    .plan-note{ color: var(--muted); font-weight: 700; position:relative; margin-top: .4rem; }
+
+    /* Final CTA */
+    .final-cta{
+      border-top: 1px solid rgba(255,255,255,.08);
+      background: rgba(30,30,46,.55);
+    }
+    .final-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items:center;
+      gap: 1.2rem;
+    }
+    @media(max-width: 900px){ .final-grid{ grid-template-columns: 1fr; } }
+
+    .final-cta h2{ margin:0 0 .5rem; font-size: 2.1rem; }
+    .final-cta p{ margin:0; color: var(--muted); font-weight: 650; }
+
+    /* Footer */
+    footer{
+      padding: 2.2rem 0;
+      border-top: 1px solid rgba(255,255,255,.08);
+      background: rgba(10,10,10,.35);
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.2rem;
+      align-items:flex-start;
+    }
+    @media(max-width: 900px){ .footer-grid{ grid-template-columns: 1fr; } }
+
+    .footer-links{ display:flex; gap:1.1rem; flex-wrap: wrap; }
+    .footer-links a{ color: rgba(255,255,255,.78); font-weight: 700; }
+    .footer-links a:hover{ color: rgba(255,255,255,.95); }
+
+    .plan-footer-highlight{
+      display:inline-flex;
+      align-items:center;
+      gap:.6rem;
+      padding: .6rem .85rem;
+      border-radius: 14px;
+      border: 1px solid rgba(37,99,235,.45);
+      background: rgba(37,99,235,.16);
+      color: rgba(255,255,255,.95);
+      font-weight: 900;
+      margin: .7rem 0 0;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .reveal{ transition:none; opacity:1; transform:none; }
+      html{ scroll-behavior: auto; }
+      .btn{ transition:none; }
+    }
+  </style>
+</head>
+<body>
+  <header aria-label="Cabeçalho">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Ir para o topo">
+        <span class="logo" aria-hidden="true" id="altiora-logo">
+          <!-- SVG da logo marca (substitua/ajuste se desejar) -->
+          <svg viewBox="0 0 64 64" width="100%" height="100%" role="img" aria-label="Logo Altiora" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2563EB" stop-opacity="1"/>
+                <stop offset="1" stop-color="#1A56DB" stop-opacity="1"/>
+              </linearGradient>
+            </defs>
+            <rect x="8" y="8" width="48" height="48" rx="14" fill="url(#g)" stroke="rgba(255,255,255,.25)"/>
+            <path d="M20 42V22h6l6 13 6-13h6v20h-6V30l-6 12h-0l-6-12v12h-6Z" fill="rgba(255,255,255,.92)"/>
+            <circle cx="46" cy="18" r="4" fill="rgba(255,255,255,.88)"/>
+          </svg>
+        </span>
+        <div>
+          <b>Altiora</b>
+          <span>Educacional • IA</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul>
+          <li><a href="#beneficios">Benefícios</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#depoimentos">Resultados</a></li>
+          <li><a href="#planos">Planos</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-cta">
+        <a class="btn btn-ghost menu-btn" href="#planos" aria-label="Abrir planos">Ver planos</a>
+        <a class="btn btn-primary" href="#planos" aria-label="Ir para cadastro" role="button">Começar</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =======================
+         SEÇÃO 1 — HERO
+    ======================== -->
+    <section class="hero" aria-label="Hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-kicker reveal"> 
+            <span class="dot" aria-hidden="true"></span>
+            Inteligência para ENEM, Vestibular e Concursos
+          </div>
+
+          <h1 class="reveal">Estude com inteligência. Passe na primeira tentativa.</h1>
+
+          <p class="reveal">
+            A <b>Altiora Educacional</b> usa IA para organizar seus estudos, identificar conteúdos relevantes, corrigir erros com precisão e acompanhar seu desempenho.
+            Chega de ansiedade: você sabe exatamente o que estudar e em qual nível.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="#planos" aria-label="Começar agora por R$ 39,90 por mês">Começar agora — R$ 39,90/mês</a>
+            <a class="btn" href="#planos" aria-label="Assinar agora" role="button">Ver plano</a>
+          </div>
+
+          <div class="counter-wrap reveal" aria-label="Prova social e contador">
+            <div class="stat-chip">
+              <b><span id="counter-alunos">0</span></b>
+              <span>alunos aprovados</span>
+            </div>
+            <div class="stat-chip">
+              <b>+10.000</b>
+              <span>questões</span>
+            </div>
+          </div>
+
+          <div class="price-badge reveal" aria-label="Mensagem de valor">
+            <div>
+              <div class="big">Plano premium</div>
+              <small>Acesso completo à área de membros</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mockup ilustrativo (SVG/CSS art) -->
+        <div class="mock reveal" aria-label="Mockup do dashboard">
+          <div class="mock-top">
+            <div class="traffic" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </div>
+            <div style="font-weight:800;color:rgba(255,255,255,.86);">Altiora • Dashboard</div>
+            <div style="width:44px"></div>
+          </div>
+          <div class="mock-body">
+            <div class="mock-grid">
+              <div class="panel">
+                <h3>Seu nível agora</h3>
+                <div class="mini-chart" aria-hidden="true">
+                  <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+                </div>
+                <p>Diagnóstico + plano personalizado</p>
+              </div>
+              <div class="panel">
+                <h3>Correção com IA</h3>
+                <p>Erros → plano de retomada</p>
+                <div class="chips" style="margin-top:.55rem; position:relative;">
+                  <span class="chip">Atual</span>
+                  <span class="chip" style="border-color:rgba(37,99,235,.45); background:rgba(37,99,235,.12);">IA</span>
+                </div>
+              </div>
+            </div>
+            <div class="mock-wide">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+                <div>
+                  <div style="font-weight:900;">Cronograma automático</div>
+                  <div style="color:var(--muted); font-weight:700; margin-top:.25rem;">Organização sem esforço</div>
+                </div>
+                <a class="btn btn-primary" style="padding:.7rem .95rem; border-radius: 12px;" href="#planos" aria-label="Assinar e acessar a área de membros">Assinar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================
+         SEÇÃO 2 — BENEFÍCIOS
+    ======================== -->
+    <section id="beneficios" aria-label="Benefícios">
+      <div class="container">
+        <h2 class="section-title reveal">Benefícios que aceleram sua aprovação</h2>
+        <p class="section-sub reveal">
+          Soluciona o que trava a evolução: falta de organização, dificuldade em achar conteúdos relevantes,
+          ausência de acompanhamento e dificuldade para identificar erros.
+        </p>
+
+        <div class="cards-row">
+          <div class="card reveal">
+            <h3>Aprovação mais rápida</h3>
+            <p>Foco no que muda seu resultado — e evolução guiada por dados.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Plano de estudos personalizado</h3>
+            <p>Você recebe um roteiro alinhado ao seu objetivo e nível atual.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Correção inteligente com IA</h3>
+            <p>Erros viram recomendação: revise exatamente o que falta.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Relatórios detalhados de desempenho</h3>
+            <p>Entenda seus pontos fortes, fracos e sua evolução contínua.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================
+         SEÇÃO 3 — COMO FUNCIONA
+    ======================== -->
+    <section id="como-funciona" aria-label="Como funciona">
+      <div class="container">
+        <h2 class="section-title reveal">Como funciona em 4 passos</h2>
+        <p class="section-sub reveal">Um fluxo simples: diagnóstico, personalização, estudo e análise contínua.</p>
+
+        <div class="timeline" role="list">
+          <div class="step reveal" role="listitem">
+            <b>Passo 1</b>
+            <h3>Escolha seu objetivo</h3>
+            <p>ENEM, Vestibular ou Concurso Público — seu plano começa alinhado ao edital.</p>
+          </div>
+          <div class="step reveal" role="listitem">
+            <b>Passo 2</b>
+            <h3>Faça o diagnóstico inicial</h3>
+            <p>Mapeamos seu nível para reduzir retrabalho e acelerar sua curva de aprendizado.</p>
+          </div>
+          <div class="step reveal" role="listitem">
+            <b>Passo 3</b>
+            <h3>Estude com plano personalizado</h3>
+            <p>Conteúdos e questões no nível certo, com organização diária.</p>
+          </div>
+          <div class="step reveal" role="listitem">
+            <b>Passo 4</b>
+            <h3>Evolua com análise contínua</h3>
+            <p>Seus resultados alimentam recomendações: você aprende mais rápido.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================
+         SEÇÃO 4 — RECURSOS
+    ======================== -->
+    <section id="recursos" aria-label="Recursos da plataforma">
+      <div class="container">
+        <h2 class="section-title reveal">Recursos da Altiora</h2>
+        <p class="section-sub reveal">Tecnologia para estudar com confiança, ritmo e precisão.</p>
+
+        <div class="grid-6">
+          <div class="card reveal">
+            <h3>Módulo de Questões</h3>
+            <p style="margin-bottom:.7rem;">5 níveis, do básico ao avançado.</p>
+            <div class="badges" aria-label="Níveis de questões">
+              <span class="badge super-facil"><i aria-hidden="true"></i> Super Fácil</span>
+              <span class="badge facil"><i aria-hidden="true"></i> Fácil</span>
+              <span class="badge medio"><i aria-hidden="true"></i> Médio</span>
+              <span class="badge dificil"><i aria-hidden="true"></i> Difícil</span>
+              <span class="badge super-dificil"><i aria-hidden="true"></i> Super Difícil</span>
+            </div>
+          </div>
+          <div class="card reveal">
+            <h3>Resumos por tema</h3>
+            <p>Roteiros objetivos para revisões rápidas e consistentes.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Mapa Infográfico visual</h3>
+            <p>Veja o caminho dos conteúdos, do básico ao avançado.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Simulados completos</h3>
+            <p>Treino completo com foco em desempenho e ritmo.</p>
+          </div>
+          <div class="card reveal">
+            <h3>IA Educacional</h3>
+            <p>Analisa seus erros e sugere retomadas inteligentes.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Cronograma automático</h3>
+            <p>Organização do estudo, reduzindo ansiedade e dispersão.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================
+         SEÇÃO 5 — RESULTADOS E PROVA SOCIAL
+    ======================== -->
+    <section id="depoimentos" aria-label="Resultados e prova social">
+      <div class="container">
+        <h2 class="section-title reveal">Resultados que inspiram confiança</h2>
+        <p class="section-sub reveal">Prova social construída com foco em desempenho e evolução real.</p>
+
+        <div class="stats">
+          <div class="stat-card reveal">
+            <b>94%</b>
+            <span>de aprovação</span>
+          </div>
+          <div class="stat-card reveal">
+            <b>+50 mil</b>
+            <span>alunos</span>
+          </div>
+          <div class="stat-card reveal">
+            <b>10.000+</b>
+            <span>questões</span>
+          </div>
+        </div>
+
+        <div style="height: 1.7rem"></div>
+
+        <div class="testimonials">
+          <!-- Depoimento 1 -->
+          <article class="quote reveal" aria-label="Depoimento ENEM">
+            <div class="quote-top">
+              <div class="avatar" style="background: rgba(37,99,235,.18); border-color: rgba(37,99,235,.45); color: rgba(255,255,255,.96);">JE</div>
+              <div class="who">
+                <b>Juliana Esteves</b>
+                <small>ENEM</small>
+              </div>
+              <div class="stars" aria-label="Nota 5 estrelas">★★★★★</div>
+            </div>
+            <p>
+              Eu tinha dificuldade pra manter a organização. Com a IA, meu plano ficou claro e eu finalmente estudei no nível certo.
+              A evolução apareceu nas simuladas.
+            </p>
+          </article>
+
+          <!-- Depoimento 2 -->
+          <article class="quote reveal" aria-label="Depoimento Concurso Público">
+            <div class="quote-top">
+              <div class="avatar" style="background: rgba(34,197,94,.16); border-color: rgba(34,197,94,.42);">RM</div>
+              <div class="who">
+                <b>Rafael Moreira</b>
+                <small>Concurso Público</small>
+              </div>
+              <div class="stars" aria-label="Nota 5 estrelas">★★★★★</div>
+            </div>
+            <p>
+              A correção inteligente apontou exatamente meus erros. Eu parava de perder tempo com o que já sabia e foquei no que realmente caía.
+              Passei com tranquilidade.
+            </p>
+          </article>
+
+          <!-- Depoimento 3 -->
+          <article class="quote reveal" aria-label="Depoimento Vestibular Federal">
+            <div class="quote-top">
+              <div class="avatar" style="background: rgba(251,191,36,.14); border-color: rgba(251,191,36,.38); color: rgba(255,255,255,.96);">AL</div>
+              <div class="who">
+                <b>Aline Lima</b>
+                <small>Vestibular Federal</small>
+              </div>
+              <div class="stars" aria-label="Nota 5 estrelas">★★★★★</div>
+            </div>
+            <p>
+              Eu estava ansiosa por não saber meu nível. O diagnóstico inicial e os relatórios me deram confiança.
+              Em poucas semanas, consegui melhorar performance e consistência.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================
+         SEÇÃO 6 — PLANOS
+    ======================== -->
+    <section id="planos" aria-label="Planos">
+      <div class="container">
+        <h2 class="section-title reveal">Plano simples. Evolução contínua.</h2>
+        <p class="section-sub reveal">
+          Faça o que importa: questões no nível certo, resumos por tema, simulações e IA que corrige seus rumos.
+        </p>
+
+        <div class="plans-grid">
+          <div class="plan-card reveal" aria-label="Plano R$ 39,90 por mês">
+            <div class="popular">Mais Popular</div>
+
+            <h3 class="plan-title" style="margin:0 0 .3rem; position:relative;">Altiora Premium</h3>
+            <div class="plan-price" style="position:relative;">
+              <b>R$ 39,90</b>
+              <span>/mês</span>
+            </div>
+
+            <ul class="plan-list" aria-label="O que está incluso">
+              <li><span class="check" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+              </span>Questões com 5 níveis (do Super Fácil ao Super Difícil)</li>
+              <li><span class="check" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+              </span>Resumos por tema</li>
+              <li><span class="check" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+              </span>Mapa Infográfico visual de conteúdos</li>
+              <li><span class="check" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+              </span>Simulados completos</li>
+              <li><span class="check" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+              </span>IA Educacional que analisa seus erros</li>
+              <li><span class="check" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+              </span>Cronograma automático de estudos</li>
+            </ul>
+
+<a class="btn btn-primary" href="https://pay.cakto.com.br/umxqygv_913708" style="width:100%; padding: 1rem 1.1rem; border-radius: 16px; position:relative;" aria-label="Assinar agora">Assinar agora</a>
+            <div class="plan-note" id="cadastro" aria-label="Nota do plano">Acesso completo à área de membros</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================
+         SEÇÃO 7 — CTA FINAL
+    ======================== -->
+    <section class="final-cta" aria-label="Chamada final">
+      <div class="container final-grid">
+        <div>
+          <h2 class="reveal">Seu próximo resultado começa hoje.</h2>
+          <p class="reveal">Organização, correção inteligente e plano personalizado — para você evoluir com segurança até a aprovação.</p>
+        </div>
+<div class="reveal" style="display:flex; justify-content:flex-end; gap:.8rem; flex-wrap:wrap;">
+<a class="btn btn-primary" href="https://pay.cakto.com.br/umxqygv_913708" aria-label="Assinar agora por R$ 39,90 por mês" style="min-width: 220px;">Assinar agora — R$ 39,90/mês</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================
+       RODAPÉ
+  ======================== -->
+  <footer aria-label="Rodapé">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:.7rem;">
+            <span class="logo" aria-hidden="true" id="altiora-logo-footer">
+              <svg viewBox="0 0 64 64" width="100%" height="100%" role="img" aria-label="Logo Altiora" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#2563EB" stop-opacity="1"/>
+                    <stop offset="1" stop-color="#1A56DB" stop-opacity="1"/>
+                  </linearGradient>
+                </defs>
+                <rect x="8" y="8" width="48" height="48" rx="14" fill="url(#g2)" stroke="rgba(255,255,255,.25)"/>
+                <path d="M20 42V22h6l6 13 6-13h6v20h-6V30l-6 12h-0l-6-12v12h-6Z" fill="rgba(255,255,255,.92)"/>
+                <circle cx="46" cy="18" r="4" fill="rgba(255,255,255,.88)"/>
+              </svg>
+            </span>
+            <div>
+              <b>Altiora</b>
+              <span>Educacional • IA</span>
+            </div>
+          </div>
+
+          <div class="plan-footer-highlight" aria-label="Plano em destaque">Plano completo por apenas R$ 39,90/mês</div>
+          <div style="margin-top:.9rem; color: var(--muted); font-weight: 700;">
+            © <span id="year"></span> Altiora Educacional. Todos os direitos reservados.
+          </div>
+        </div>
+
+        <div>
+          <div style="font-weight:900; margin-bottom:.6rem;">Links</div>
+          <div class="footer-links" aria-label="Links do rodapé">
+            <a href="https://altiora.com.br/politica-de-privacidade" aria-label="Política de Privacidade">Política de Privacidade</a>
+            <a href="https://altiora.com.br/termos-de-uso" aria-label="Termos de Uso">Termos de Uso</a>
+            <a href="https://altiora.com.br/contato" aria-label="Contato">Contato</a>
+          </div>
+
+          <div style="margin-top:1.1rem;">
+            <a class="btn" href="#planos" aria-label="Voltar para planos" style="width:100%; justify-content:center;">Voltar para planos</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =======================
+    // IntersectionObserver: scroll-reveal
+    // =======================
+    (function(){
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const items = document.querySelectorAll('.reveal');
+      if(prefersReduced){
+        items.forEach(el => el.classList.add('in'));
+        return;
+      }
+
+      const io = new IntersectionObserver((entries)=>{
+        for(const e of entries){
+          if(e.isIntersecting){
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        }
+      }, { threshold: 0.15 });
+
+      items.forEach(el => io.observe(el));
+    })();
+
+    // =======================
+    // Counter animado: "+50.000 alunos aprovados"
+    // =======================
+    (function(){
+      const el = document.getElementById('counter-alunos');
+      if(!el) return;
+
+      const target = 50000;
+      const duration = 1200;
+      const start = performance.now();
+
+      function format(n){
+        return n.toLocaleString('pt-BR');
+      }
+
+      function tick(now){
+        const t = Math.min(1, (now - start) / duration);
+        // easeOutCubic
+        const eased = 1 - Math.pow(1 - t, 3);
+        const value = Math.round(target * eased);
+        el.textContent = format(value);
+        if(t < 1) requestAnimationFrame(tick);
+      }
+
+      // start immediately when page loads (small & deterministic)
+      requestAnimationFrame(tick);
+    })();
+
+    // =======================
+    // Footer year
+    // =======================
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // =======================
+    // Lazy load placeholder images (no external images used here)
+    // If you add images later, include loading="lazy".
+    // =======================
+  </script>
+</body>
+</html>
+
